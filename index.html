@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Creative | Premium Photography & Production Space</title>
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --secondary: #333333;
+            --light: #f8f8f8;
+            --accent: #4d79ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .service-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .service-link span {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .service-link:hover span {
+            transform: translateX(5px);
+        }
+        
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            background-color: var(--light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .feature-text h4 {
+            margin-bottom: 5px;
+        }
+        
+        .feature-text p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .gallery {
+            background-color: var(--light);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            transition: bottom 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            bottom: 0;
+        }
+        
+        .gallery-caption h3 {
+            margin-bottom: 5px;
+        }
+        
+        .gallery-caption p {
+            font-size: 14px;
+        }
+        
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 5% 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">Studio Creative</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Where Vision Meets Space</h1>
+            <p>Premium studio space designed for artists, brands, and storytellers to bring their creative projects to life.</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </div>
+    </section>
+    
+    <section class="section" id="services">
+        <div class="section-title">
+            <h2>Our Studio Spaces</h2>
+            <p>Choose from our carefully curated selection of styled setups designed to inspire and elevate your creative work.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72');"></div>
+                <div class="service-content">
+                    <h3>Minimalist White</h3>
+                    <p>Perfect for clean product shots and high-fashion editorials with our pristine white backdrop and adjustable lighting.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38');"></div>
+                <div class="service-content">
+                    <h3>Industrial Loft</h3>
+                    <p>Raw textures and urban vibes for edgy campaigns with exposed brick, concrete floors, and metal accents.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1551218372-a1aed9e2a257');"></div>
+                <div class="service-content">
+                    <h3>Color Play Room</h3>
+                    <p>Vibrant backdrops for bold, creative projects with interchangeable colored panels and dynamic lighting options.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1517705008128-361805f42e86');"></div>
+                <div class="service-content">
+                    <h3>Natural Light Atelier</h3>
+                    <p>Floor-to-ceiling windows with perfect north light for soft, even illumination ideal for portraits and product photography.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');"></div>
+                <div class="service-content">
+                    <h3>Cyclorama Stage</h3>
+                    <p>Seamless infinity cove for limitless creativity with curved walls that eliminate corners and horizons.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb');"></div>
+                <div class="service-content">
+                    <h3>Modern Apartment</h3>
+                    <p>Lifestyle setting for authentic brand storytelling with contemporary furniture and residential ambiance.</p>
+                    <a href="#" class="service-link">View Details <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Studio Creative</h2>
+                <p>Welcome to Studio Creative—a flexible, vibrant studio space designed for artists, brands, and storytellers. Whether you're capturing lookbooks, crafting your next campaign, or bringing your designs to life, our 10+ styled setups have everything you need to turn your vision into reality.</p>
+                <p>Founded in 2015, we've hosted thousands of creative projects from emerging artists to Fortune 500 brands. Our mission is to provide inspiring spaces equipped with professional amenities at accessible rates.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Professional Equipment</h4>
+                            <p>High-end cameras, lighting, and backdrops available</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Flexible Booking</h4>
+                            <p>Hourly, half-day, and full-day rental options</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Support Staff</h4>
+                            <p>Technical assistants available upon request</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">✓</div>
+                        <div class="feature-text">
+                            <h4>Central Location</h4>
+                            <p>Easy access with ample parking and public transport</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34" alt="Studio Creative Space">
+            </div>
+        </div>
+    </section>
+    
+    <section class="section gallery" id="gallery">
+        <div class="section-title">
+            <h2>Our Work Gallery</h2>
+            <p>Explore projects created in our studio spaces by talented photographers, videographers, and artists.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1483181957632-8bda974cbc91');">
+                <div class="gallery-caption">
+                    <h3>Fashion Editorial</h3>
+                    <p>Minimalist White Space</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b');">
+                <div class="gallery-caption">
+                    <h3>Product Campaign</h3>
+                    <p>Industrial Loft</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891');">
+                <div class="gallery-caption">
+                    <h3>Portrait Series</h3>
+                    <p>Natural Light Atelier</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b');">
+                <div class="gallery-caption">
+                    <h3>Commercial Shoot</h3>
+                    <p>Cyclorama Stage</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72');">
+                <div class="gallery-caption">
+                    <h3>Lookbook</h3>
+                    <p>Modern Apartment</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517705008128-361805f42e86');">
+                <div class="gallery-caption">
+                    <h3>Creative Project</h3>
+                    <p>Color Play Room</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section contact" id="contact">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+            <p>Ready to book your session or have questions about our spaces? Contact us below.</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <p>123 Creative Avenue</p>
+                            <p>Arts District, Cityville 90210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <p>hello@studiocreative.com</p>
+                            <p>bookings@studiocreative.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <p>+1 (555) 123-4567</p>
+                            <p>Mon-Fri: 8am-8pm</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">🎬</a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="logo">Studio Creative</div>
+            
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+            
+            <p class="copyright">© 2023 Studio Creative. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
